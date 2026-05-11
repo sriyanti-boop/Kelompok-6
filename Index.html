@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Manipulasi Elemen - Beban Pikiran</title>
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body{
+      height:100vh;
+      overflow:hidden;
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+      align-items:center;
+      background:linear-gradient(to bottom, #ffffff, #ffd6e7);
+    }
+
+    h1{
+      color:#ff4f88;
+      margin-bottom:10px;
+      text-align:center;
+    }
+
+    p{
+      color:#666;
+      margin-bottom:20px;
+      text-align:center;
+      width:80%;
+      max-width:500px;
+    }
+
+    textarea{
+      width:320px;
+      height:100px;
+      border:none;
+      outline:none;
+      resize:none;
+      padding:15px;
+      border-radius:18px;
+      background:white;
+      box-shadow:0 5px 15px rgba(0,0,0,0.1);
+      font-size:16px;
+      margin-bottom:40px;
+    }
+
+    .container{
+      width:100%;
+      height:300px;
+      position:relative;
+      overflow:hidden;
+    }
+
+    .box{
+      width:180px;
+      height:180px;
+      background:linear-gradient(135deg, #ff8fb1, #ffb6d1);
+      border-radius:25px;
+      position:absolute;
+      left:50%;
+      transform:translateX(-50%);
+      top:0;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      text-align:center;
+      color:white;
+      font-size:20px;
+      font-weight:bold;
+      transition:top 0.3s ease;
+      box-shadow:0 10px 20px rgba(255,105,150,0.3);
+    }
+
+    .shadow{
+      width:150px;
+      height:20px;
+      background:rgba(0,0,0,0.15);
+      border-radius:50%;
+      position:absolute;
+      left:50%;
+      transform:translateX(-50%);
+      bottom:15px;
+      filter:blur(5px);
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Beban Pikiran</h1>
+  <p>
+    Ketikkan apa yang sedang kamu pikirkan.
+    Semakin panjang tulisanmu, semakin berat bebannya.
+  </p>
+
+  <textarea id="inputText" placeholder="Tulis beban pikiranmu di sini..."></textarea>
+
+  <div class="container">
+    <div class="box" id="box">
+      😵‍💫
+    </div>
+
+    <div class="shadow"></div>
+  </div>
+
+  <script>
+    const inputText = document.getElementById("inputText");
+    const box = document.getElementById("box");
+
+    inputText.addEventListener("input", () => {
+
+      // Panjang teks
+      let length = inputText.value.length;
+
+      // Posisi turun berdasarkan jumlah karakter
+      let moveDown = length * 2;
+
+      // Batas maksimal turun
+      if(moveDown > 220){
+        moveDown = 220;
+      }
+
+      // Geser kotak
+      box.style.top = moveDown + "px";
+
+      // Emoji berubah sesuai panjang tulisan
+      if(length === 0){
+        box.innerHTML = "😊";
+      }
+      else if(length < 30){
+        box.innerHTML = "🙂";
+      }
+      else if(length < 80){
+        box.innerHTML = "😔";
+      }
+      else{
+        box.innerHTML = "😵‍💫";
+      }
+
+    });
+  </script>
+
+</body>
+</html>
